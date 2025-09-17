@@ -1,0 +1,33 @@
+import { Sun, Moon } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { useLocalStorage } from 'react-use';
+import { useEffect } from 'react';
+
+const ThemeToggle = () => {
+  const [theme, setTheme] = useLocalStorage('theme', 'dark');
+
+  useEffect(() => {
+    const root = document.documentElement;
+    root.classList.remove('dark', 'light');
+    root.classList.add(theme || 'dark');
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme(theme === 'dark' ? 'light' : 'dark');
+  };
+
+  return (
+    <Button
+      variant="ghost"
+      size="icon"
+      onClick={toggleTheme}
+      className="relative h-9 w-9 rounded-full border border-border/50 bg-background/50 backdrop-blur-sm hover:bg-accent/10 hover:border-primary/50 transition-all duration-300"
+    >
+      <Sun className="h-4 w-4 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
+      <Moon className="absolute h-4 w-4 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
+      <span className="sr-only">Toggle theme</span>
+    </Button>
+  );
+};
+
+export default ThemeToggle;
